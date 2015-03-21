@@ -7,7 +7,7 @@
 # Ubuntu
 Ubuntu 14.04上で確認しています.
 
-```
+```sh
 $ sudo apt-get install clang libclang-dev llvm-dev
 $ cd /path/to/emacs-clang-complete-async
 $ make  # make LLVM_CONFIG=llvm-config-3.4
@@ -19,7 +19,7 @@ $ make  # make LLVM_CONFIG=llvm-config-3.4
 ## Homebrew
 Homebrewを使えば一瞬でインストールできますし楽です.
 
-```
+```sh
 $ brew install emacs-clang-complete-async
 $ ln -s /usr/local/Cellar/emacs-clang-complete-async/clang-complete ~/.emacs.d/clang-complete
 ```
@@ -31,7 +31,7 @@ Homebrewを導入していなかったり,または自分でインストール�
 
 次にソースコードをダウンロードしてきてビルドします.まずMakefileを書き換えます.
 
-```
+```Makefile
     LLVM_CONFIG    := /usr/local/Cellar/llvm/3.4.2/bin/llvm-config
 ```
 
@@ -39,7 +39,7 @@ Homebrewを導入していなかったり,または自分でインストール�
 
 うまいこと生成されたらLinuxでは```ldd```コマンドでリンクできるのですがOSXには見当たりません.そこで```otool```を用います.
 
-```
+```sh
 $ otool -L clang-complete
 ```
 
